@@ -1,26 +1,16 @@
-# FlowState: Webagentur Wiesbaden
+# FlowState
 
-FlowState baut Websites fuer inhabergefuehrte Betriebe im Rhein-Main-Gebiet.
-Besonderheit: Die Website wird komplett fertig gebaut, BEVOR der Kunde zahlt.
-Erst nach Freigabe geht die Seite live und wird berechnet.
+> FlowState ist ein Software-Studio aus Wiesbaden. Ein Team aus Entwicklern baut individuelle Software für Unternehmen: mit einer Oberfläche für das Team und mit API und MCP für die AI des Kunden. Sauber aufgebaut, wartbar, Betrieb in der EU.
 
-Leistungen:
-* Webdesign (individuell, kein Baukasten, mobil-optimiert)
-* Onlineshops mit Shopify
-* SEO (Google) und GEO (Sichtbarkeit in KI-Antworten)
-* Logo Design und Werbevideos fuer Social Media
-* KI-Berater, Chat- und Telefon-Assistenten
-* Automatisierung von Ablaeufen (Termine, Anfragen)
-* FlowState Wallet: digitale Stempelkarte fuer Apple Wallet und Google Wallet (https://flowstatewallet.com)
+## Leistungen
+- [Individualsoftware](https://yourflowstate.de/individualsoftware): Software nach Maß, z. B. CRM, ERP-Module, Kundenportale, Angebote und Aufträge, interne Tools, Ablösung von Excel-Prozessen und Altsystemen.
+- [AI-Lösungen](https://yourflowstate.de/ai-loesungen): AI als Fähigkeit in der Software des Kunden, z. B. Agenten und Automationen mit menschlicher Freigabe, eigene MCP-Schnittstellen mit festgelegten Rechten.
+- [E-Commerce](https://yourflowstate.de/e-commerce): eigene Shops, Konfiguratoren und Bestellsysteme.
+- [Websites](https://yourflowstate.de/websites): von unserem Team gestaltet und programmiert.
+- [FlowState Wallet](https://yourflowstate.de/wallet): unser eigenes Produkt, digitale Treuekarten für Apple Wallet und Google Wallet (https://flowstatewallet.com).
 
-Referenzen: Juwelier Benjamin (Wiesbaden), Dermatologisches Laserzentrum
-Haeusler-Mehlhorn (Chemnitz), Palm & Berry, fotostudio9, THE AYA ASIA, NOIR,
-Zenzasian und Maison 1900 (alle Wiesbaden). Google-Bewertung: 5,0.
-
-Firma: FlowState GbR
-Adresse: Pfahlerstrasse 7, 65193 Wiesbaden, Deutschland
-Telefon: 0178 1868874
-E-Mail: info@flowstatehq.de
-Website: https://yourflowstate.de
-Oeffnungszeiten: Montag bis Freitag 9:00 bis 18:00 Uhr
-Google Maps: https://maps.google.com/?cid=5719406412270537983
+## Weiteres
+- [Projekte](https://yourflowstate.de/projekte)
+- [Arbeitsweise](https://yourflowstate.de/arbeitsweise)
+- [Sicherheit](https://yourflowstate.de/sicherheit): Betrieb in EU-Rechenzentren (Hetzner oder IONOS), Rollen und Rechte, Audit-Logs, Code-Review.
+- [Kontakt](https://yourflowstate.de/kontakt): FlowState GbR, Pfahlerstraße 7, 65193 Wiesbaden, info@flowstatehq.de, 0178 1868874, 0176 45289172

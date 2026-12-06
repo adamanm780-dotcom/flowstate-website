@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yourflowstate.de/</loc><priority>1.0</priority></url>
-  <url><loc>https://yourflowstate.de/projekte.html</loc><priority>0.8</priority></url>
-  <url><loc>https://yourflowstate.de/kontakt.html</loc><priority>0.8</priority></url>
-  <url><loc>https://yourflowstate.de/impressum.html</loc><priority>0.2</priority></url>
-  <url><loc>https://yourflowstate.de/datenschutz.html</loc><priority>0.2</priority></url>
+  <url><loc>https://yourflowstate.de/</loc></url>
+  <url><loc>https://yourflowstate.de/projekte</loc></url>
+  <url><loc>https://yourflowstate.de/ai-loesungen</loc></url>
+  <url><loc>https://yourflowstate.de/individualsoftware</loc></url>
+  <url><loc>https://yourflowstate.de/websites</loc></url>
+  <url><loc>https://yourflowstate.de/e-commerce</loc></url>
+  <url><loc>https://yourflowstate.de/wallet</loc></url>
+  <url><loc>https://yourflowstate.de/arbeitsweise</loc></url>
+  <url><loc>https://yourflowstate.de/sicherheit</loc></url>
+  <url><loc>https://yourflowstate.de/kontakt</loc></url>
+  <url><loc>https://yourflowstate.de/impressum</loc></url>
+  <url><loc>https://yourflowstate.de/datenschutz</loc></url>
 </urlset>

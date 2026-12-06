@@ -1,3 +1,9 @@
+# yourflowstate.de
+
+**Stand 06.12.2026: Relaunch Version G (Tech).** Die Seiten werden in `C:\Users\maykt\flowstate-agentur-v7\` gebaut (`py -I _tools/build.py`). Für ein Update die fertigen Dateien von dort hierher kopieren (`*.html`, `assets/`, `css/`, `js/`, `favicon.ico`, `robots.txt`, `sitemap.xml`), in allen HTML-Dateien den Versionsstempel `?v=` hochzählen (IONOS cached CSS/JS ein Jahr), committen und auf `main` pushen. Die GitHub Action spiegelt per SFTP auf IONOS. Rückweg zur alten Seite: Commit `5e2c5ec`. `api/` und `vercel.json` gehören zum getrennten Vercel-Projekt der alten Chat-API.
+
+---
+
 # Flow State Website
 
 Premium-Webdesign + AI-Lösungen — Single-Page-Site mit kinetic Editorial Hero, Word-Morph-Section, Tilted Laptop-Showcase, Bento-Metrics mit animiertem Trading-Chart, Sticky-pinned Process-Walk und Tilted Phone-Showcase.

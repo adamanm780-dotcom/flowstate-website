@@ -1,11 +1,33 @@
-# www dauerhaft auf die Apex-Domain (Canonical zeigt dorthin, sonst Duplicate Content)
+# FlowState yourflowstate.de (IONOS/Apache)
+# Relaunch 06.12.2026: Version G „Tech" (Quelle C:\Users\maykt\flowstate-agentur-v7, gebaut mit _tools/build.py)
+
+ErrorDocument 404 /404.html
+
+AddType font/woff2 .woff2
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # www dauerhaft auf die Apex-Domain (Canonical zeigt dorthin, sonst Duplicate Content)
   RewriteCond %{HTTP_HOST} ^www\.yourflowstate\.de$ [NC]
   RewriteRule ^(.*)$ https://yourflowstate.de/$1 [R=301,L]
+
+  # Umbenannte und alte Seiten (alte Dateien bleiben auf dem Webspace liegen, der Mirror loescht nicht)
+  RewriteRule ^individualloesungen(\.html)?$ /ai-loesungen [R=301,L]
+  RewriteRule ^social-marketing(\.html)?$ / [R=301,L]
+  RewriteRule ^ansehen(\.html)?$ /projekte [R=301,L]
+  RewriteRule ^intro-vorschau(\.html)?$ / [R=301,L]
+  RewriteRule ^partner(\.html)?$ /projekte [R=301,L]
+  RewriteRule ^entwurf(/.*)?$ / [R=301,L]
+
+  # Saubere Adressen wie in Sitemap und Canonical: /projekte -> projekte.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
-# FlowState — Cache-Steuerung (IONOS/Apache)
+# Cache-Steuerung: HTML immer frisch; CSS/JS ueber ?v=, Bilder und Filme ueber versionierte Dateinamen (-g1, -g2)
 <IfModule mod_headers.c>
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache, must-revalidate"
@@ -15,27 +37,28 @@
   </FilesMatch>
 </IfModule>
 
-# Textkompression (IONOS lieferte CSS/JS bisher unkomprimiert)
+# Textkompression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
-  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
   AddOutputFilterByType DEFLATE image/svg+xml application/xml
 </IfModule>
 
 # Backup- und Quelldateien nie ausliefern
-<FilesMatch "\.(bak|old|orig|log|sql)$">
+<FilesMatch "\.(bak|old|orig|log|sql|py|cjs|mjs|md)$">
   Require all denied
 </FilesMatch>
 
 # Sicherheits-Header
-# HSTS bewusst ohne preload und ohne includeSubDomains: preload ist praktisch
-# unumkehrbar, und Subdomains sind nicht alle geprueft. Content-Security-Policy
-# fehlt hier absichtlich, die braucht einen eigenen Test gegen die Seite.
+# HSTS bewusst ohne preload und ohne includeSubDomains: preload ist praktisch unumkehrbar,
+# und Subdomains sind nicht alle geprueft.
+# CSP wie in der Vorschau (fs-agentur-tech) live getestet: nur eigene Dateien, GA4 nach Einwilligung, FormSubmit.
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self' https://formsubmit.co mailto:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
 </IfModule>
