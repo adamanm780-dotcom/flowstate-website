@@ -25,9 +25,9 @@
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/switzer-var.woff2" crossorigin>
 <script src="js/consent-default.js"></script>
-<script src="js/boot.js?v=20261206"></script>
-<link rel="stylesheet" href="css/styles.css?v=20261206">
-<script src="js/consent.js?v=20261206" defer></script>
+<script src="js/boot.js?v=20261206b"></script>
+<link rel="stylesheet" href="css/styles.css?v=20261206b">
+<script src="js/consent.js?v=20261206b" defer></script>
 </head>
 <body class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="6" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="13.8" y="6" width="3.2" height="12" rx="1" fill="currentColor"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L9.7 5.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></symbol></svg>
@@ -36,10 +36,9 @@
   <div class="nav-in">
     <a class="brand" href="index.html" aria-label="FlowState, zur Startseite" data-en-aria-label="FlowState, home"></a>
     <nav class="nav-links" aria-label="Hauptnavigation" data-en-aria-label="Main navigation"><button type="button" id="megaBtn" aria-expanded="false" aria-controls="mega"><span data-en="Services">Leistungen</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button><a href="projekte.html" data-en="Projects">Projekte</a><a href="arbeitsweise.html" aria-current="page" data-en="How we work">Arbeitsweise</a><a href="sicherheit.html" data-en="Security">Sicherheit</a><a href="kontakt.html" data-en="Contact">Kontakt</a></nav>
-    <a class="nav-tel" href="tel:+491781868874" aria-label="Anrufen: 0178 1868874" data-en-aria-label="Call: +49 178 1868874">0178 1868874</a>
+    <details class="tel-w"><summary class="tel-knopf" aria-label="Telefonnummern anzeigen" data-en-aria-label="Show phone numbers"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg></summary><div class="tel-pop" role="group" aria-label="Telefon" data-en-aria-label="Phone"><span class="mono" data-en="Call us">Rufen Sie an</span><a href="tel:+491781868874"><b>0178 1868874</b><small>Adrian Pötzinger</small></a><a href="tel:+4917645289172"><b>0176 45289172</b><small>Benet Tilinski</small></a></div></details>
     <button class="lang" id="langSwitch" type="button" aria-label="Sprache wechseln, Englisch" data-en-aria-label="Switch language, German"><span data-l="de">DE</span><span aria-hidden="true">/</span><span data-l="en">EN</span></button>
     <a class="btn btn-line" href="kontakt.html" data-en="First call">Erstgespräch</a>
-    <a class="nav-telm" href="tel:+491781868874" aria-label="Anrufen: 0178 1868874" data-en-aria-label="Call: +49 178 1868874"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg></a>
     <button class="burger" id="burger" type="button" aria-label="Menü öffnen" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
   <div class="mega" id="mega" role="region" aria-label="Leistungen" data-en-aria-label="Services">
@@ -48,7 +47,7 @@
       <div class="mega-g mittel"><span class="mono">Digital</span><a href="websites.html"><b data-en="Websites">Websites</b><span data-en="One-offs for ambitious businesses.">Unikate für Betriebe mit Anspruch.</span></a><a href="e-commerce.html"><b data-en="E-commerce">E-Commerce</b><span data-en="Custom shops and ordering systems.">Eigene Shops und Bestellsysteme.</span></a><a href="wallet.html"><b data-en="FlowState Wallet">FlowState Wallet</b><span data-en="Loyalty cards in Apple and Google Wallet.">Treuekarten in Apple und Google Wallet.</span></a></div>
       <div class="mega-meta"><span class="mono" data-en="Studio">Studio</span>
         <a href="arbeitsweise.html" data-en="How we work">Arbeitsweise</a><a href="sicherheit.html" data-en="Security and governance">Sicherheit und Governance</a><a href="kontakt.html" data-en="Contact">Kontakt</a>
-        <a href="tel:+491781868874">0178 1868874</a><a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a></div>
+        <a href="tel:+491781868874">0178 1868874 <span class="fin-name">Adrian Pötzinger</span></a><a href="tel:+4917645289172">0176 45289172 <span class="fin-name">Benet Tilinski</span></a><a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a></div>
     </div>
   </div>
 </header>
@@ -58,7 +57,7 @@
   <span class="mono">Digital</span><a class="m2" href="websites.html" data-en="Websites">Websites</a><a class="m2" href="e-commerce.html" data-en="E-commerce">E-Commerce</a><a class="m2" href="wallet.html" data-en="FlowState Wallet">FlowState Wallet</a>
   <span class="mono" data-en="Studio">Studio</span><a class="m2" href="projekte.html" data-en="Projects">Projekte</a><a class="m2" href="arbeitsweise.html" data-en="How we work">Arbeitsweise</a><a class="m2" href="sicherheit.html" data-en="Security">Sicherheit</a><a class="m2" href="kontakt.html" data-en="Contact">Kontakt</a>
   <div class="menu-meta">
-    <a href="tel:+491781868874">0178 1868874</a><a href="https://wa.me/491781868874?text=Hallo%20FlowState%2C%20ich%20h%C3%A4tte%20gern%20ein%20Erstgespr%C3%A4ch." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a>
+    <a href="tel:+491781868874">0178 1868874 <span class="fin-name">Adrian Pötzinger</span></a><a href="tel:+4917645289172">0176 45289172 <span class="fin-name">Benet Tilinski</span></a><a href="https://wa.me/491781868874?text=Hallo%20FlowState%2C%20ich%20h%C3%A4tte%20gern%20ein%20Erstgespr%C3%A4ch." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a>
     <button type="button" class="lang-m" data-lang-toggle data-en="Deutsch" style="text-align:left">English</button>
   </div>
 </nav>
@@ -74,20 +73,20 @@
 <footer class="finale" id="kontakt-finale" aria-labelledby="fin-h">
   <div class="fin-grid">
     <h2 class="fin-satz" id="fin-h" data-en="Tell us about your&amp;nbsp;project.">Erzählen Sie uns von Ihrem&nbsp;Projekt.</h2>
-    <div class="fin-r"><a class="btn btn-hell" href="kontakt.html" data-en="Book a first call">Erstgespräch vereinbaren</a><p class="fin-tel"><span class="mono" data-en="Or call directly">Oder direkt anrufen</span><a href="tel:+491781868874">0178 1868874</a><a href="tel:+4917645289172">0176 45289172<small>Benet Tilinski</small></a></p></div>
+    <div class="fin-r"><a class="btn btn-hell" href="kontakt.html" data-en="Book a first call">Erstgespräch vereinbaren</a><p class="fin-tel"><span class="mono" data-en="Or call directly">Oder direkt anrufen</span><a href="tel:+491781868874">0178 1868874<small>Adrian Pötzinger</small></a><a href="tel:+4917645289172">0176 45289172<small>Benet Tilinski</small></a></p></div>
   </div>
   <div class="fin-spalten">
-    <div class="fin-sp"><h3 data-en="Contact">Kontakt</h3><a href="tel:+491781868874">0178 1868874</a><a href="tel:+4917645289172">0176 45289172 <span class="fin-name">Benet Tilinski</span></a><a href="https://wa.me/491781868874?text=Hallo%20FlowState%2C%20ich%20h%C3%A4tte%20gern%20ein%20Erstgespr%C3%A4ch." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a><span>Pfahlerstraße 7<br>65193 Wiesbaden</span></div>
+    <div class="fin-sp"><h3 data-en="Contact">Kontakt</h3><a href="tel:+491781868874">0178 1868874 <span class="fin-name">Adrian Pötzinger</span></a><a href="tel:+4917645289172">0176 45289172 <span class="fin-name">Benet Tilinski</span></a><a href="https://wa.me/491781868874?text=Hallo%20FlowState%2C%20ich%20h%C3%A4tte%20gern%20ein%20Erstgespr%C3%A4ch." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a><span>Pfahlerstraße 7<br>65193 Wiesbaden</span></div>
     <nav class="fin-sp" aria-label="Software und AI" data-en-aria-label="Software and AI"><h3 data-en="Software and AI">Software und AI</h3><a href="individualsoftware.html" data-en="Custom software">Individualsoftware</a><a href="ai-loesungen.html" data-en="AI solutions">AI-Lösungen</a></nav>
     <nav class="fin-sp" aria-label="Digital" data-en-aria-label="Digital"><h3>Digital</h3><a href="websites.html" data-en="Websites">Websites</a><a href="e-commerce.html" data-en="E-commerce">E-Commerce</a><a href="wallet.html" data-en="FlowState Wallet">FlowState Wallet</a></nav>
     <nav class="fin-sp" aria-label="Studio" data-en-aria-label="Studio"><h3>Studio</h3><a href="projekte.html" data-en="Projects">Projekte</a><a href="arbeitsweise.html" data-en="How we work">Arbeitsweise</a><a href="sicherheit.html" data-en="Security">Sicherheit</a><a href="kontakt.html" data-en="Contact">Kontakt</a><a href="https://www.instagram.com/flowstate_group/" target="_blank" rel="noopener">Instagram</a><a href="https://flowstatewallet.com" target="_blank" rel="noopener">flowstatewallet.com</a></nav>
   </div>
   <div class="fin-wm"><a class="wm" href="index.html" aria-label="FlowState, zur Startseite" data-en-aria-label="FlowState, home"></a></div>
   <div class="fin-links">
-    <span>© 2026 FlowState GbR</span>
+    <span class="fin-c"><i class="fin-falke" aria-hidden="true"></i>© 2026 FlowState GbR</span>
     <nav aria-label="Rechtliches" data-en-aria-label="Legal"><a href="impressum.html" data-en="Imprint">Impressum</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="datenschutz.html#cookies" data-cookie-settings data-en="Cookie settings">Cookie-Einstellungen</a></nav>
   </div>
 </footer>
-<script src="js/main.js?v=20261206" defer></script>
+<script src="js/main.js?v=20261206b" defer></script>
 </body>
 </html>

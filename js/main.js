@@ -50,7 +50,9 @@
       var inner = $('.ln > span', el) || el;
       el.style.fontSize = '100px';
       var w = inner.getBoundingClientRect().width;
-      if (w > 0) el.style.fontSize = (100 * ziel / w).toFixed(2) + 'px';
+      // G-fix6: keine bildschirmfüllenden Riesenwörter mehr, groß aber ruhig (Deckel wie im CSS)
+      var deckel = Math.max(40, Math.min(108, innerWidth * .064));
+      if (w > 0) el.style.fontSize = Math.min(100 * ziel / w, deckel).toFixed(2) + 'px';
       var sec = el.closest('.ph');
       if (sec) sec.style.setProperty('--giant-h', el.getBoundingClientRect().height.toFixed(1) + 'px');
     });
@@ -427,7 +429,187 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) los(); });
     if (reduced) addEventListener('scroll', function () { if (sicht && (modus === 'pol' || std)) einmal(); }, { passive: true });
   }
-  $$('[data-kugel]').forEach(Kugel);
+  /* ═════════════ Europa-Globus (G-fix6): groß und mittig, von Anfang an auf Deutschland, jeder Standort ein Punkt ═════════════
+     Dichte Strich-Textur nur auf der sichtbaren Kappe um Deutschland (Land aus Natural Earth, 0,05 Grad), ruhige leichte Bewegung.
+     Rhein-Main als Lupe direkt am Globus: eigene Karte (OpenStreetMap-Daten), jeder Punkt einzeln. Ferne Orte am Rand mit Richtung. */
+  function Europa(el) {
+    var cv = $('canvas', el); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), RAD = Math.PI / 180, TAU = Math.PI * 2;
+    var M0 = { la: 50.9, lo: 10.0 }, RM = { la: 50.075, lo: 8.455 };
+    var vek = function (la, lo) { la *= RAD; lo *= RAD; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
+    var PUNKTE = JSON.parse(el.getAttribute('data-orte') || '[]').map(function (o) {
+      var v = vek(o[0], o[1]); return { la: o[0], lo: o[1], hq: !!o[2], rm: o[0] > 49.9 && o[0] < 50.25 && o[1] > 8.05 && o[1] < 8.85, x: v[0], y: v[1], z: v[2] };
+    });
+    var anzahl = PUNKTE.filter(function (p) { return !p.hq; }).length, inDE = PUNKTE.filter(function (p) { return !p.hq && p.la > 47 && p.la < 55.2 && p.lo > 5.8 && p.lo < 15.1; }).length;
+    var inRM = PUNKTE.filter(function (p) { return !p.hq && p.rm; }).length;
+    var NAMEN = [['Chemnitz', 50.847, 12.899], ['Bad Oeynhausen', 52.205, 8.797], ['Mallorca', 39.574, 2.421], ['Dubai', 25.205, 55.271]];
+    var MASKE = null, KARTE = null, N = 0, P, D, LEN, SX0, SY0, SX1, SY1, BK, W = 0, H = 0, dpr = 1, Rz = 0, cx = 0, cy = 0, lw = 1, lu = .01, LUPE = null, VERS = null;
+    var sicht = false, rafId = 0, start = 0, t0 = performance.now(), B = 10;
+    // hochaufgelöste Land-Maske Europa (Rückfall: Weltkarte der übrigen Kugeln)
+    (function () {
+      var src = el.getAttribute('data-europa'); if (!src) return;
+      var im = new Image(); im.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+          var g = c.getContext('2d'); g.drawImage(im, 0, 0); var d = g.getImageData(0, 0, c.width, c.height).data, w = c.width, h = c.height;
+          MASKE = function (la, lo) { var x = Math.floor((lo + 25) / .05), y = Math.floor((72 - la) / .05); if (x < 0 || y < 0 || x >= w || y >= h) return ERDE ? ERDE(lo / 360 + .5, .5 - la / 180) : 0; return d[(y * w + x) * 4] / 255; };
+          N = 0; if (groesse()) einmal();
+        } catch (e) {}
+      }; im.src = src;
+    })();
+    erdeLaden(el.getAttribute('data-erde'));
+    if (window.fetch && el.getAttribute('data-karte')) fetch(el.getAttribute('data-karte')).then(function (r) { return r.json(); }).then(function (d) { KARTE = d; LUPE = null; einmal(); }).catch(function () {});
+    function bauen() {
+      // Fibonacci-Gitter auf einer Kugelkappe um die Bildmitte, dicht genug für Küstenlinien
+      var halbe = Math.hypot(W, H) / 2 / Rz * 1.18, cosA = Math.cos(halbe), ziel = 12 * dpr / Rz;
+      N = Math.round(clamp(TAU * (1 - cosA) / (ziel * ziel), 3000, 16000));
+      P = new Float32Array(N * 3); D = new Float32Array(N * 3); LEN = new Float32Array(N);
+      SX0 = new Float32Array(N); SY0 = new Float32Array(N); SX1 = new Float32Array(N); SY1 = new Float32Array(N); BK = new Int8Array(N);
+      var c = vek(M0.la, M0.lo), lo = M0.lo * RAD, la = M0.la * RAD;
+      var ost = [Math.cos(lo), 0, -Math.sin(lo)], nord = [-Math.sin(la) * Math.sin(lo), Math.cos(la), -Math.sin(la) * Math.cos(lo)], ga = Math.PI * (3 - Math.sqrt(5));
+      for (var i = 0; i < N; i++) {
+        var z = 1 - (1 - cosA) * (i + .5) / N, r = Math.sqrt(1 - z * z), th = ga * i, a = Math.cos(th) * r, b = Math.sin(th) * r;
+        var x = a * ost[0] + b * nord[0] + z * c[0], y = a * ost[1] + b * nord[1] + z * c[1], zz = a * ost[2] + b * nord[2] + z * c[2];
+        P[i * 3] = x; P[i * 3 + 1] = y; P[i * 3 + 2] = zz;
+        var ex = zz, ez = -x, en = Math.sqrt(ex * ex + ez * ez) || 1; ex /= en; ez /= en;
+        var nx = y * ez, ny = zz * ex - x * ez, nz = -y * ex;
+        var w = 1.05 + .6 * rausch(x, y, zz, 1.35), cw = Math.cos(w), sw = Math.sin(w);
+        D[i * 3] = cw * nx + sw * ex; D[i * 3 + 1] = cw * ny; D[i * 3 + 2] = cw * nz + sw * ez;
+        var land = MASKE ? MASKE(Math.asin(y) / RAD, Math.atan2(x, zz) / RAD) : (ERDE ? ERDE(Math.atan2(x, zz) / TAU + .5, .5 - Math.asin(y) / Math.PI) : 0);
+        LEN[i] = land > .5 ? .55 + .35 * glatt(-.5, .6, rausch(zz, x, y, 9)) : .1;
+      }
+      lu = Math.sqrt(TAU * (1 - cosA) / N) * 1.05;
+    }
+    function groesse() {
+      var r = cv.getBoundingClientRect(); if (!r.width || !r.height) return false;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr), neu = w !== W || h !== H;
+      W = cv.width = w; H = cv.height = h; cx = W / 2; cy = H / 2;
+      Rz = Math.min(H * 2.35, W * 1.9);   // Europa im Bild, Deutschland mit deutlicher Fläche
+      lw = clamp(Rz / dpr / 1500, 1.1, 1.9) * dpr;
+      if (neu || !N) bauen();
+      LUPE = null; VERS = null;
+      return true;
+    }
+    var proj = function (x, y, z, cr, sr, ct, st, R) { var x1 = x * cr + z * sr, z1 = -x * sr + z * cr; return [cx + R * x1, cy - R * (y * ct - z1 * st), y * st + z1 * ct]; };
+    function lupeBauen() {
+      // Lage und Maßstab der Lupe, Punkte darin leicht entzerrt (echte Lage bleibt, nur Berührungen werden aufgelöst)
+      var klein = W / dpr < 640, r = klein ? Math.min(W * .22, 90 * dpr) : Math.min(H * .25, 190 * dpr);
+      var lx = klein ? r + 14 * dpr : cx - Math.min(W * .27, 430 * dpr), ly = klein ? r + 74 * dpr : cy + H * .14;
+      lx = Math.max(lx, r + 12 * dpr);
+      var k = (2 * r * .92) / (.72 * Math.cos(RM.la * RAD));
+      var pos = function (la, lo) { return [lx + (lo - RM.lo) * Math.cos(RM.la * RAD) * k, ly - (la - RM.la) * k]; };
+      var pk = PUNKTE.filter(function (p) { return p.rm; }).map(function (p) { var q = pos(p.la, p.lo); return { x: q[0], y: q[1], hq: p.hq }; });
+      var min = (klein ? 7 : 10) * dpr;
+      for (var it = 0; it < 90; it++) for (var i = 0; i < pk.length; i++) for (var j = i + 1; j < pk.length; j++) {
+        var dx = pk[j].x - pk[i].x, dy = pk[j].y - pk[i].y, d = Math.sqrt(dx * dx + dy * dy) || .01;
+        if (d < min) { var f = (min - d) / 2 / d; pk[i].x -= dx * f; pk[i].y -= dy * f; pk[j].x += dx * f; pk[j].y += dy * f; }
+      }
+      LUPE = { r: r, x: lx, y: ly, k: k, pos: pos, pk: pk, klein: klein };
+    }
+    function zeichne(now) {
+      if (!W || !N) return;
+      var t = (now - t0) / 1000, e = reduced ? 1 : 1 - Math.pow(1 - clamp((now - start) / 1800, 0, 1), 3);
+      var rot = -M0.lo * RAD + (reduced ? 0 : .016 * Math.sin(t * .1)), tl = M0.la * RAD + (reduced ? 0 : .007 * Math.sin(t * .07));
+      var cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tl), st = Math.sin(tl), R = Rz * (.86 + .14 * e);
+      var lx = -.3, ly = .56, lz = .77, half = lu * .5;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < N; i++) {
+        var k3 = i * 3, x = P[k3], y = P[k3 + 1], z = P[k3 + 2];
+        var x1 = x * cr + z * sr, z1 = -x * sr + z * cr, y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+        BK[i] = -1; if (z2 < .05) continue;
+        var sx = cx + R * x1, sy = cy - R * y2; if (sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+        var dx = D[k3], dy = D[k3 + 1], dz = D[k3 + 2], dx1 = dx * cr + dz * sr, dz1 = -dx * sr + dz * cr, dy2 = dy * ct - dz1 * st, h = half * LEN[i];
+        SX0[i] = sx - R * dx1 * h; SY0[i] = sy + R * dy2 * h; SX1[i] = sx + R * dx1 * h; SY1[i] = sy - R * dy2 * h;
+        var licht = Math.max(0, x1 * lx + y2 * ly + z2 * lz), a = (.45 + .55 * licht) * (LEN[i] > .3 ? 1 : .26) * e;
+        BK[i] = Math.min(B - 1, Math.floor(a * B));
+      }
+      ctx.lineWidth = lw; ctx.lineCap = 'butt';
+      for (var b = 0; b < B; b++) {
+        ctx.beginPath(); var any = false;
+        for (var j = 0; j < N; j++) { if (BK[j] !== b) continue; ctx.moveTo(SX0[j], SY0[j]); ctx.lineTo(SX1[j], SY1[j]); any = true; }
+        if (any) { ctx.strokeStyle = 'rgba(236,239,237,' + ((b + .6) / B * .92).toFixed(3) + ')'; ctx.stroke(); }
+      }
+      ctx.font = (12 * dpr) + 'px "Fragment Mono", monospace'; ctx.textBaseline = 'middle';
+      var belegt = [], schild = function (txt, x, y, links, farbe) {
+        var w = ctx.measureText(txt).width, hh = 14 * dpr, x0 = clamp(links ? x : x - w, 8 * dpr, W - w - 8 * dpr), y0 = y;
+        var wege = [0, -16, 16, -30, 30];
+        for (var q = 0; q < wege.length; q++) { y0 = clamp(y + wege[q] * dpr, hh, H - hh); if (belegt.every(function (bb) { return x0 + w < bb[0] || x0 > bb[2] || y0 + hh / 2 < bb[1] || y0 - hh / 2 > bb[3]; })) break; }
+        belegt.push([x0 - 4 * dpr, y0 - hh / 2, x0 + w + 4 * dpr, y0 + hh / 2]); ctx.fillStyle = farbe || 'rgba(242,244,243,.86)'; ctx.textAlign = 'left'; ctx.fillText(txt, x0, y0);
+      };
+      // Kopfzeile mit der echten Zahl
+      if (!LUPE) lupeBauen();
+      if (LUPE) belegt.push([LUPE.x - LUPE.r - 6 * dpr, LUPE.y - LUPE.r - 26 * dpr, LUPE.x + LUPE.r + 6 * dpr, LUPE.y + LUPE.r + 6 * dpr]);
+      ctx.globalAlpha = e; schild(anzahl + ' STANDORTE, ' + inDE + ' IN DEUTSCHLAND', 22 * dpr, 24 * dpr, true, 'rgba(242,244,243,.72)');
+      // Punkte auf dem Globus
+      var s = clamp(Rz / dpr / 2000, .9, 1.3) * dpr, rmPos = null;
+      for (var o = 0; o < PUNKTE.length; o++) {
+        var p = PUNKTE[o], q = proj(p.x, p.y, p.z, cr, sr, ct, st, R); if (q[2] < .05) continue;
+        if (q[0] < -10 || q[0] > W + 10 || q[1] < -10 || q[1] > H + 10) continue;
+        if (p.rm && !p.hq && !rmPos) rmPos = q;
+        var puls = reduced ? 1 : .86 + .14 * Math.sin(t * 2 + o * 1.3);
+        ctx.fillStyle = p.hq ? '#F2F4F3' : '#39D064'; ctx.beginPath(); ctx.arc(q[0], q[1], (p.rm ? 2.6 : 3.6) * s * puls, 0, TAU); ctx.fill();
+      }
+      // Namen der einzelnen Orte, ferne Orte am Rand mit Richtung und Entfernung
+      var m = 30 * dpr;
+      NAMEN.forEach(function (n) {
+        var v = vek(n[1], n[2]), q = proj(v[0], v[1], v[2], cr, sr, ct, st, R);
+        if (q[2] > .05 && q[0] > m && q[0] < W - m && q[1] > m && q[1] < H - m) { schild(n[0], q[0] + 10 * dpr, q[1], true); return; }
+        var dl = (n[2] - M0.lo) * Math.cos(M0.la * RAD), dd = n[1] - M0.la, l = Math.sqrt(dl * dl + dd * dd) || 1, ux = dl / l, uy = -dd / l;
+        var kx = ux > 0 ? (W - m - cx) / ux : (m - cx) / ux, ky = uy > 0 ? (H - m - cy) / uy : (m - cy) / uy, kk = Math.min(Math.abs(kx), Math.abs(ky));
+        var ex = cx + ux * kk, ey = cy + uy * kk, a1 = n[1] * RAD, a2 = RM.la * RAD, d2 = (n[2] - RM.lo) * RAD;
+        var km = Math.round(6371 * Math.acos(Math.min(1, Math.sin(a1) * Math.sin(a2) + Math.cos(a1) * Math.cos(a2) * Math.cos(d2))) / 10) * 10;
+        ctx.fillStyle = '#39D064'; ctx.beginPath(); ctx.arc(ex, ey, 3.4 * dpr, 0, TAU); ctx.fill();
+        var pf = Math.atan2(uy, ux); ctx.strokeStyle = 'rgba(57,208,100,.9)'; ctx.lineWidth = 1.4 * dpr; ctx.beginPath();
+        ctx.moveTo(ex - Math.cos(pf) * 16 * dpr, ey - Math.sin(pf) * 16 * dpr); ctx.lineTo(ex - Math.cos(pf) * 7 * dpr, ey - Math.sin(pf) * 7 * dpr); ctx.stroke();
+        schild(n[0] + ', ' + km.toLocaleString('de-DE') + ' km', ex + (ex > W / 2 ? -12 : 12) * dpr, ey + (ey > H - m * 1.2 ? -14 : 0) * dpr, ex <= W / 2);
+      });
+      // Lupe Rhein-Main
+      var L = LUPE, lA = reduced ? 1 : glatt(.35, 1, (now - start) / 1800);
+      if (L && lA > .01) {
+        ctx.globalAlpha = lA;
+        if (rmPos) {
+          var dxl = rmPos[0] - L.x, dyl = rmPos[1] - L.y, dl2 = Math.sqrt(dxl * dxl + dyl * dyl) || 1;
+          ctx.strokeStyle = 'rgba(242,244,243,.55)'; ctx.lineWidth = dpr; ctx.beginPath(); ctx.arc(rmPos[0], rmPos[1], 13 * dpr, 0, TAU); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(L.x + dxl / dl2 * L.r, L.y + dyl / dl2 * L.r); ctx.lineTo(rmPos[0] - dxl / dl2 * 13 * dpr, rmPos[1] - dyl / dl2 * 13 * dpr); ctx.stroke();
+        }
+        ctx.save(); ctx.beginPath(); ctx.arc(L.x, L.y, L.r, 0, TAU); ctx.fillStyle = 'rgba(5,6,6,.94)'; ctx.fill(); ctx.clip();
+        if (KARTE) {
+          var zug = function (liste, zu) { ctx.beginPath(); (liste || []).forEach(function (zz) { for (var q = 0; q < zz.length; q += 2) { var pp = L.pos(zz[q + 1], zz[q]); if (q) ctx.lineTo(pp[0], pp[1]); else ctx.moveTo(pp[0], pp[1]); } if (zu) ctx.closePath(); }); };
+          zug(KARTE.autobahn, true); ctx.fillStyle = 'rgba(242,244,243,.09)'; ctx.fill();
+          zug(KARTE.wasser, true); ctx.fillStyle = 'rgba(160,178,184,.42)'; ctx.fill();
+          zug(KARTE.grenze, false); ctx.setLineDash([3 * dpr, 5 * dpr]); ctx.strokeStyle = 'rgba(242,244,243,.22)'; ctx.lineWidth = dpr; ctx.stroke(); ctx.setLineDash([]);
+        }
+        L.pk.forEach(function (p, i) {
+          var pu = reduced ? 1 : .88 + .12 * Math.sin(t * 2 + i * 1.7);
+          if (p.hq) { ctx.strokeStyle = '#F2F4F3'; ctx.lineWidth = 1.3 * dpr; ctx.beginPath(); ctx.arc(p.x, p.y, 5.6 * dpr, 0, TAU); ctx.stroke(); }
+          ctx.fillStyle = p.hq ? '#F2F4F3' : '#39D064'; ctx.beginPath(); ctx.arc(p.x, p.y, (L.klein ? 2.6 : 3.4) * dpr * pu, 0, TAU); ctx.fill();
+        });
+        ctx.font = ((L.klein ? 9 : 11) * dpr) + 'px "Fragment Mono", monospace'; ctx.fillStyle = 'rgba(242,244,243,.8)';
+        [['WIESBADEN', 50.128, 8.235], ['MAINZ', 49.962, 8.27], ['FRANKFURT', 50.168, 8.685]].forEach(function (c) {
+          var pp = L.pos(c[1], c[2]); ctx.textAlign = 'center'; ctx.fillText(c[0], pp[0], pp[1]);
+        });
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(242,244,243,.6)'; ctx.lineWidth = 1.2 * dpr; ctx.beginPath(); ctx.arc(L.x, L.y, L.r, 0, TAU); ctx.stroke();
+        ctx.font = ((L.klein ? 10 : 12) * dpr) + 'px "Fragment Mono", monospace'; ctx.fillStyle = 'rgba(242,244,243,.86)'; ctx.textAlign = 'center';
+        ctx.fillText('RHEIN-MAIN, ' + inRM + ' STANDORTE', L.x, L.y - L.r - 14 * dpr);
+        ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+      }
+    }
+    function schleife(now) { rafId = 0; zeichne(now); if (sicht && !reduced && !document.hidden) rafId = raf(schleife); }
+    function los() { if (!rafId && sicht && !reduced) rafId = raf(schleife); }
+    function einmal() { raf(function (n) { zeichne(n); }); }
+    erdeWarten.push(function () { if (!MASKE) { N = 0; if (groesse()) einmal(); } });
+    var bereit = false;
+    function init() { if (groesse()) { bereit = true; start = performance.now(); einmal(); los(); } }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { sicht = es[0].isIntersecting; if (sicht && !bereit) init(); else if (sicht) { los(); if (reduced) einmal(); } }, { rootMargin: '120px 0px' }).observe(el);
+    } else { sicht = true; init(); }
+    var rz = null;
+    addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (groesse()) einmal(); }, 140); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) los(); });
+  }
+  $$('[data-kugel]').forEach(function (el) { if (el.getAttribute('data-kugel') === 'europa') Europa(el); else Kugel(el); });
 
   /* ═════════════ Produkt (Linear): Dashboard kippt beim Hereinscrollen in die Ebene ═════════════ */
   var kipp = $$('[data-kipp]'), tick = false;
@@ -481,6 +663,12 @@
       });
     });
     zeige(0);
+  });
+
+  /* ═════════════ Telefon in der Navigation: Popover mit beiden Nummern (details), schließt bei Klick daneben und mit Esc ═════════════ */
+  $$('.tel-w').forEach(function (d) {
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; var s = $('summary', d); if (s) s.focus(); } });
   });
 
   /* ═════════════ Workflows: jeder Knoten zeigt seine n8n-Parameter als JSON (Hover, Antippen, Tastatur) ═════════════ */
