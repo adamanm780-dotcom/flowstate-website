@@ -76,7 +76,9 @@
   /* ---------- Styles ---------- */
   var CSS = [
     '.fsc{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;',
-    'padding:clamp(.7rem,2vw,1.35rem);pointer-events:none;font-family:var(--f-body,system-ui,sans-serif)}',
+    'padding:clamp(.7rem,2vw,1.35rem);pointer-events:none;font-family:var(--f-body,system-ui,sans-serif);',
+    'padding-left:max(clamp(.7rem,2vw,1.35rem),env(safe-area-inset-left,0px));padding-right:max(clamp(.7rem,2vw,1.35rem),env(safe-area-inset-right,0px));',
+    'padding-bottom:calc(clamp(.7rem,2vw,1.35rem) + env(safe-area-inset-bottom,0px))}',
     '.fsc-box{pointer-events:auto;width:min(720px,100%);background:var(--white,#fff);color:var(--ink,#1B2733);',
     'border:1px solid var(--line,#E2EAEA);border-radius:14px;padding:clamp(1.05rem,2.4vw,1.5rem);',
     'box-shadow:0 30px 70px -30px rgba(17,24,33,.38),0 2px 10px rgba(17,24,33,.08);',
@@ -98,7 +100,8 @@
     '.fsc-legal{display:inline-block;margin-top:.8rem;font-size:.83rem;color:var(--ink-mute,#5D6E82);',
     'text-decoration:underline;text-underline-offset:2px}',
     '.fsc-legal:focus-visible{outline:2px solid var(--ink,#1B2633);outline-offset:2px}',
-    '@media (max-width:359px){.fsc-btn{flex:1 1 100%}}'
+    '@media (max-width:359px){.fsc-btn{flex:1 1 100%}}',
+    '@media (max-height:520px){.fsc-box{max-height:calc(100vh - 1.4rem);overflow-y:auto;padding:.9rem 1.1rem}.fsc-p{font-size:.85rem;margin-bottom:.7rem}.fsc-btn{min-height:44px;padding:.55rem .9rem}.fsc-legal{margin-top:.5rem}}'
   ].join('');
 
   function injectCSS() {

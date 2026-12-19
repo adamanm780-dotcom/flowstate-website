@@ -2,6 +2,8 @@
 
 **Stand 06.12.2026: Relaunch Version G (Tech).** Die Seiten werden in `C:\Users\maykt\flowstate-agentur-v7\` gebaut (`py -I _tools/build.py`). Für ein Update die fertigen Dateien von dort hierher kopieren (`*.html`, `assets/`, `css/`, `js/`, `favicon.ico`, `robots.txt`, `sitemap.xml`), in allen HTML-Dateien den Versionsstempel `?v=` hochzählen (IONOS cached CSS/JS ein Jahr), committen und auf `main` pushen. Die GitHub Action spiegelt per SFTP auf IONOS. Rückweg zur alten Seite: Commit `5e2c5ec`. `api/` und `vercel.json` gehören zum getrennten Vercel-Projekt der alten Chat-API.
 
+**19.12.2026: Alle-Geräte-Fixes direkt hier im Repo gemacht** (nicht im Build-Ordner `flowstate-agentur-v7`). Vor dem nächsten Kopieren aus dem Build-Ordner diese Änderungen dorthin übernehmen, sonst werden sie überschrieben: Block „Geräte-Feinschliff“ am Ende von `css/styles.css`, `vh`/`svh` → `calc(var(--vu, 1svh) * N)` und Hover-Regeln in `@media (hover: hover)` in `css/styles.css`, `--vu`-Messung in `js/boot.js`, Safe-Area/Querformat im Banner-CSS von `js/consent.js`. Asset-Version `v=20261219a`.
+
 ---
 
 # Flow State Website
