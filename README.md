@@ -6,7 +6,7 @@
 
 **22.12.2026: Direkt hier im Repo geändert** (vor dem nächsten Build in den Build-Ordner übernehmen, sonst wird es überschrieben). Asset-Version `v=20261222a`.
 - Partnerwand (`index.html`): Eis Kunst, IOKI FU, Pilavci samt `assets/logos/eis-kunst-g2.webp`, `iokifu-g2.webp`, `pilavci-g2.webp`
-- Globus: sieben neue Punkte (Eis Kunst 2×, IOKI FU, Pilavci, MorBERRY Mainz, Bad Homburg, Mannheim), Zahlen im `aria-label`, Ortsnamen in `js/main.js`. Bad Homburg und Mannheim liegen auf der Stadtmitte, bis die Adressen feststehen.
+- Globus: sieben neue Punkte (Eis Kunst 2×, IOKI FU, Pilavci, MorBERRY Mainz, Bad Homburg, Mannheim), Zahlen im `aria-label`, Ortsnamen in `js/main.js`. Bad Homburg liegt auf dem Laden in der Louisenstraße (OpenStreetMap), Mannheim grob in der Innenstadt, bis die Adresse feststeht.
 - Strukturierte Firmendaten (JSON-LD) im `<head>` von `index.html`
 - Barrierefreiheit: `--on-3` heller, Tabelle in `arbeitsweise.html` mit Zeilen (`.vgl-z`), Bildleisten `.screens` per Tastatur bedienbar
 - Ungenutzter Globus-Modus „standorte“ aus `js/main.js` entfernt
