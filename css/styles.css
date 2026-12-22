@@ -937,7 +937,7 @@ html[data-lang="de"] [data-en-only] { display: none; }
 @media (hover: hover) { .pr-t a:hover .pr-karte img { transform: none; } }
 @media (max-width: 760px) { .pr-karte .pass { width: 80cqw; --pfs: 3.7cqw; } }
 /* 28 Logos: mit 2 Zellen schließen 6 und 3 Spalten bündig. Bei anderer Logozahl anpassen. */
-.pa-wand .pa-mehr { grid-column: span 2; }
+.pa-wand .pa-mehr { grid-column: span 1; padding-inline: 8px; }
 
 /* ═════════ G-fix5: Start-Hero mit System-Stapel (setzt sich beim Laden zusammen, Datenimpulse zwischen den Ebenen) ═════════ */
 .h2-fig.hx-fig { left: auto; right: 0; top: calc(var(--nav-h) + clamp(40px, calc(var(--vu, 1vh) * 8.5), 100px) + 2.06 * clamp(40px, 7vw, 128px)); bottom: 0; width: 68%; height: auto; display: grid; place-items: center; perspective: 2600px; pointer-events: none; }
