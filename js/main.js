@@ -442,7 +442,7 @@
     });
     var anzahl = PUNKTE.filter(function (p) { return !p.hq; }).length, inDE = PUNKTE.filter(function (p) { return !p.hq && p.la > 47 && p.la < 55.2 && p.lo > 5.8 && p.lo < 15.1; }).length;
     var inRM = PUNKTE.filter(function (p) { return !p.hq && p.rm; }).length;
-    var NAMEN = [['Chemnitz', 50.847, 12.899], ['Bad Oeynhausen', 52.205, 8.797], ['Mallorca', 39.574, 2.421], ['Dubai', 25.205, 55.271]];
+    var NAMEN = [['Chemnitz', 50.847, 12.899], ['Mannheim', 49.488, 8.466], ['Bad Oeynhausen', 52.205, 8.797], ['Mallorca', 39.574, 2.421], ['Dubai', 25.205, 55.271]];
     var MASKE = null, KARTE = null, N = 0, P, D, LEN, SX0, SY0, SX1, SY1, BK, W = 0, H = 0, dpr = 1, Rz = 0, cx = 0, cy = 0, lw = 1, lu = .01, LUPE = null, VERS = null;
     var sicht = false, rafId = 0, start = 0, t0 = performance.now(), B = 10;
     // hochaufgelöste Land-Maske Europa (Rückfall: Weltkarte der übrigen Kugeln)
@@ -586,7 +586,7 @@
           ctx.fillStyle = p.hq ? '#F2F4F3' : '#39D064'; ctx.beginPath(); ctx.arc(p.x, p.y, (L.klein ? 2.6 : 3.4) * dpr * pu, 0, TAU); ctx.fill();
         });
         ctx.font = ((L.klein ? 9 : 11) * dpr) + 'px "Fragment Mono", monospace'; ctx.fillStyle = 'rgba(242,244,243,.8)';
-        [['WIESBADEN', 50.128, 8.235], ['MAINZ', 49.962, 8.27], ['FRANKFURT', 50.168, 8.685]].forEach(function (c) {
+        [['WIESBADEN', 50.128, 8.235], ['MAINZ', 49.962, 8.27], ['FRANKFURT', 50.168, 8.685], ['BAD HOMBURG', 50.254, L.klein ? 8.54 : 8.6]].forEach(function (c) {
           var pp = L.pos(c[1], c[2]); ctx.textAlign = 'center'; ctx.fillText(c[0], pp[0], pp[1]);
         });
         ctx.restore();
