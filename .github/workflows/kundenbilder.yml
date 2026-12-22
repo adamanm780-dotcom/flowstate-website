@@ -1,0 +1,40 @@
+name: Kundenbilder abgleichen
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['scripts/kundenbilder.cjs', '.github/workflows/kundenbilder.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: kundenbilder
+
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 sharp@0.35.6 && npx playwright install --with-deps --only-shell chromium
+      # Außerhalb von main wird nur geprüft, nie getauscht
+      - run: node scripts/kundenbilder.cjs ${{ github.ref != 'refs/heads/main' && '--nur-pruefen' || '' }}
+      - name: Neue Bilder veröffentlichen
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A assets/web '*.html'
+          if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Kundenbilder automatisch aktualisiert"
+          git push origin HEAD:main
+          # Pushes dieses Tokens starten den Deploy nicht von selbst
+          gh workflow run "Deploy to IONOS" --ref main

@@ -143,3 +143,7 @@ Einfach den ganzen Ordner auf einen statischen Host hochladen. Keine Build-Befeh
 ## License
 
 Privat — © Flow State. All rights reserved.
+
+## Automatischer Bildabgleich
+
+`.github/workflows/kundenbilder.yml` nimmt jede Nacht die Startseite der Kunden aus `scripts/kundenbilder.cjs` auf (zurzeit Juwelier Benjamin). Sieht sie deutlich anders aus, werden die Bilder `assets/web/<name>-auto-*` getauscht und die Seite neu veröffentlicht. Bei Sperrseite, Wartung oder fehlenden Bildern bleibt das alte Bild.
