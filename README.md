@@ -11,6 +11,11 @@
 - Barrierefreiheit: `--on-3` heller, Tabelle in `arbeitsweise.html` mit Zeilen (`.vgl-z`), Bildleisten `.screens` per Tastatur bedienbar
 - Ungenutzter Globus-Modus „standorte“ aus `js/main.js` entfernt
 
+**22.12.2026, Feinschliff (Asset-Version `v=20261222c`), ebenfalls nur hier im Repo.** Betrifft fast alle Seiten. Vor dem nächsten Build komplett in den Build-Ordner übernehmen, am sichersten alle Dateien aus dem Repo dorthin kopieren.
+- `css/styles.css`: Block „Feinschliff 22.12.2026“ am Ende, dazu einzelne Regeln weiter oben
+- `js/main.js`: Formular meldet ehrlich, wenn keine Bestätigung kommt; Thema per `?thema=`; Menüs per Tastatur; Schaubilder und Diagramme auf Englisch
+- `.htaccess`: Adressen mit Schrägstrich am Ende leiten weiter. Nach dem Livegang `/projekte` und `/projekte/` auf IONOS prüfen
+
 ---
 
 # Flow State Website

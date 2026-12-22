@@ -38,7 +38,7 @@
     $$('a[href^="https://wa.me/"]').forEach(function (a) { a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent('Hello FlowState, I would like to book a first call.'); });
     // Workflow-Schaubilder: Knotennamen aus den vorhandenen englischen aria-labels, „Name, Typ: show parameters"
     $$('.wf-svg [data-k][data-en-aria-label]').forEach(function (g) {
-      var a = g.getAttribute('data-en-aria-label').replace(/: show parameters$/, ''), k = a.lastIndexOf(', '), name = a.slice(0, k).replace('Language model', 'AI model');
+      var a = g.getAttribute('data-en-aria-label').replace(/: show parameters$/, ''), k = a.lastIndexOf(', '), name = a.slice(0, k).replace('Language model', 'AI model').replace('Measure the effect', 'Measure effect').replace('Pick-up time', 'Pickup');
       var typ = $('.wn-typ', g), n = $('.wn-n', g), ts = n ? $$('tspan', n) : [];
       if (typ) typ.textContent = a.slice(k + 2).toUpperCase();
       if (!n) return;
@@ -50,6 +50,8 @@
     $$('.wf-svg .wk-t').forEach(function (t) { t.textContent = t.textContent.trim() === 'ja' ? 'yes' : 'no'; });
     var TG = { Mo: 'Mon', Di: 'Tue', Mi: 'Wed', Do: 'Thu', Fr: 'Fri', Sa: 'Sat', So: 'Sun' };
     $$('.an-hm-z[title]').forEach(function (el) { el.title = el.title.replace(/^(\S+) (\d+) Uhr: (\d+) Besuche/, function (m, t, h, n) { return (TG[t] || t) + ' ' + h + ':00: ' + n + ' visits'; }); });
+    $$('.an-achse').forEach(function (t) { var s = t.textContent.trim(), m = { Ist: 'Past', Prognose: 'Forecast', heute: 'today' }; t.textContent = m[s] || s.replace(/ Wo\.$/, ' wk').replace(/^(\d)\.(\d{3})$/, '$1,$2'); });
+    $$('.an-hit title').forEach(function (t) { t.textContent = t.textContent.replace(/^(\S+), (Besuche|Prognose): (.+)$/, function (x, d, k, n) { return (TG[d] || d) + ', ' + (k === 'Besuche' ? 'visits' : 'forecast') + ': ' + n.replace('.', ','); }); });
     var te = $('meta[name="fs-title-en"]'); if (te) document.title = te.getAttribute('content');
     var de = $('meta[name="fs-desc-en"]'), md = $('meta[name="description"]'); if (de && md) md.setAttribute('content', de.getAttribute('content'));
   }
@@ -715,7 +717,7 @@
     if (th && tm) { var opt = th.querySelector('option[data-t="' + tm[1] + '"]'); if (opt) opt.selected = true; }
     var startF = form.querySelector('[name="formStart"]'); if (startF) startF.value = String(Date.now());
     var btn = form.querySelector('[type="submit"]'), status = document.getElementById('form-status'), label = btn ? btn.textContent : '';
-    var ajaxUrl = form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/'), busy = false;
+    var ajaxUrl = form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/'), busy = false, versuch = 0;
     function say(h, isError) { if (!status) return; status.hidden = false; status.classList.toggle('is-error', !!isError); status.innerHTML = h; }
     form.addEventListener('submit', function (e) {
       var hp = form.querySelector('[name="fs_extra"]');
@@ -723,7 +725,7 @@
       if (startF) { var el = Date.now() - parseInt(startF.value || '0', 10); if (el < 2500) { e.preventDefault(); say(L('wait')); setTimeout(function () { if (form.requestSubmit) form.requestSubmit(); else btn.click(); }, 2600 - el); return; } }
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
-      if (busy) return; busy = true;
+      if (busy) return; busy = true; var nr = ++versuch;
       var data = {};
       new FormData(form).forEach(function (v, k) { if (k !== 'fs_extra' && k !== 'formStart' && k !== '_next') data[k] = v; });
       var bodyTxt = JSON.stringify(data);
@@ -740,7 +742,7 @@
         say(L('unklar'), true);
       }
       function fail() {
-        if (done) return; done = true; clearTimeout(slow); clearTimeout(patience); busy = false;
+        if (done) return; done = true; clearTimeout(slow); clearTimeout(patience); if (nr !== versuch) return; busy = false;   // ein überholter Versuch meldet keinen Fehler mehr
         if (btn) { btn.disabled = false; btn.textContent = label; if (document.activeElement === document.body) btn.focus({ preventScroll: true }); }
         say(L('fail'), true);
       }
