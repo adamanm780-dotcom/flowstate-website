@@ -26,19 +26,19 @@
       [L('Ein Mensch gibt frei', 'A person approves'), L('Ohne Freigabe geht nichts raus.', 'Nothing goes out without approval.'), 'fr ok', ['a-fr', 'fr-ok'],
         karte(L('Freigabe', 'Approval'), z(0, 'wl-gross', L('Angebot Terrasse Berger prüfen', 'Check the Berger patio quote')) + z(1, 'wl-fuss', L('4 Positionen, alle aus der Preisliste', '4 items, all from the price list')) + z(2, 'wl-knoepfe', '<span class="wl-kn wl-druck">' + L('Freigeben', 'Approve') + '</span><span class="wl-kn leer">' + L('Zurück', 'Send back') + '</span>'))],
       [L('Angebot ist beim Kunden', 'The client has the quote'), L('Gesendet, im CRM abgelegt, protokolliert.', 'Sent, saved in the CRM, logged.'), 'se crm log', ['ok-se', 'se-crm'],
-        karte(L('Erledigt', 'Done'), ok(0, L('Angebot gesendet', 'Quote sent'), L('per E-Mail', 'by email')) + ok(1, L('Im CRM abgelegt', 'Saved in CRM'), L('Familie Berger', 'Berger family')) + ok(2, L('Protokolliert', 'Logged'), 'Audit-Log'))]
+        karte(L('Erledigt', 'Done'), ok(0, L('Angebot gesendet', 'Quote sent'), L('per E-Mail', 'by email')) + ok(1, L('Im CRM abgelegt', 'Saved in CRM'), L('Familie Berger', 'Berger family')) + ok(2, L('Protokolliert', 'Logged'), L('Audit-Log', 'Audit log')))]
     ],
     bestellung: [
       [L('Bestellung geht ein', 'An order comes in'), L('Aus dem Shop. Die Zahlung wird sofort geprüft.', 'From the shop. The payment is checked right away.'), 'b p bz', ['b-p', 'p-bz'],
-        karte(L('Shop-Bestellung', 'Shop order'), paar(0, L('Lachs Bowl', 'Salmon bowl'), '2×') + paar(1, L('Matcha Latte', 'Matcha latte'), '1×') + paar(2, L('Abholung', 'Pickup'), L('12:30 Uhr', '12:30 pm')) + ok(3, L('Bezahlt', 'Paid')))],
+        karte(L('Shop-Bestellung', 'Shop order'), paar(0, L('Lachs-Bowl', 'Salmon bowl'), '2×') + paar(1, L('Matcha Latte', 'Matcha latte'), '1×') + paar(2, L('Abholung', 'Pick-up'), L('12:30 Uhr', '12:30 pm')) + ok(3, L('Bezahlt', 'Paid')))],
       [L('Alles in einer Liste', 'Everything in one list'), L('Neue Bestellungen und Vorbestellungen laufen zusammen.', 'New orders and pre-orders come together.'), 'z v mg', ['z-v', 'v-mg'],
         karte(L('Heute', 'Today'), paar(0, '12:00', L('Vorbestellung', 'Pre-order')) + paar(1, '12:15', L('Vorbestellung', 'Pre-order')) + z(2, 'wl-paar neu', '<span>12:30</span><b>' + L('Neu aus dem Shop', 'New from the shop') + '</b>') + paar(3, '13:00', L('Vorbestellung', 'Pre-order')))],
       [L('Zutaten werden geprüft', 'Ingredients are checked'), L('Bevor die Küche anfängt, nicht mittendrin.', 'Before the kitchen starts, not halfway through.'), 'zt da', ['mg-zt', 'zt-da'],
         karte(L('Zutaten', 'Ingredients'), ok(0, L('Lachs', 'Salmon'), L('da', 'in stock')) + ok(1, L('Reis', 'Rice'), L('da', 'in stock')) + ok(2, 'Avocado', L('da', 'in stock')) + z(3, 'wl-ok fehlt', '<i></i><b>Edamame</b><span>' + L('fehlt', 'missing') + '</span>'))],
       [L('AI schlägt Ersatz vor', 'AI suggests a substitute'), L('Gleicher Preis oder günstiger. Der Gast entscheidet.', 'Same price or lower. The guest decides.'), 'er m1 m2 gb', ['da-er', 'er-gb'],
         karte(L('Nachricht an den Gast', 'Message to the guest'), z(0, 'wl-blase', L('Edamame sind heute leider aus. Dürfen es stattdessen Gurken sein?', 'Edamame is sold out today. Would cucumber be all right instead?')) + z(2, 'wl-knoepfe', '<span class="wl-kn wl-druck">' + L('Ja, gern', 'Yes, please') + '</span><span class="wl-kn leer">' + L('Nein', 'No') + '</span>'))],
-      [L('Rechtzeitig in der Küche', 'In the kitchen on time'), L('Sofort oder passend zur Abholzeit.', 'Right away or timed to the pickup.'), 'ab ki pl', ['da-ab', 'ab-ki'],
-        karte(L('Küche', 'Kitchen'), z(0, 'wl-gross', L('Abholung 12:30 Uhr', 'Pickup 12:30 pm')) + paar(1, L('Lachs Bowl, Gurke', 'Salmon bowl, cucumber'), '2×') + paar(2, L('Matcha Latte', 'Matcha latte'), '1×') + ok(3, L('An die Küche gesendet', 'Sent to the kitchen')))]
+      [L('Rechtzeitig in der Küche', 'In the kitchen on time'), L('Sofort oder passend zur Abholzeit.', 'Right away or timed to the pick-up.'), 'ab ki pl', ['da-ab', 'ab-ki'],
+        karte(L('Küche', 'Kitchen'), z(0, 'wl-gross', L('Abholung 12:30 Uhr', 'Pick-up 12:30 pm')) + paar(1, L('Lachs-Bowl, Gurke', 'Salmon bowl, cucumber'), '2×') + paar(2, L('Matcha Latte', 'Matcha latte'), '1×') + ok(3, L('An die Küche gesendet', 'Sent to the kitchen')))]
     ],
     analyse: [
       [L('Zahlen laufen zusammen', 'The numbers come together'), L('Jeden Morgen um 6 Uhr, ganz von selbst.', 'Every morning at 6, all by itself.'), 'z kasse shop wallet web mg', ['z-kasse', 'kasse-mg'],
@@ -105,6 +105,7 @@
     var ziel = function (ks, voll) {
       var W = buehne.clientWidth || 900, H = buehne.clientHeight || 560, breit = innerWidth > 760;
       if (W < 860 && !voll && ks.length > 5 && ks.indexOf('s5') > -1) ks = ks.filter(function (k) { return k !== 's1' && k !== 's5'; });   // auf schmaler Bühne näher ran
+      if (W < 480 && !voll && ks.join(' ') === 'z v mg') ks = ['v', 'mg'];
       var bs = ks.map(function (k) { return kn[k].b; });
       var x0 = Math.min.apply(0, bs.map(function (b) { return b.x; })), y0 = Math.min.apply(0, bs.map(function (b) { return b.y; }));
       var x1 = Math.max.apply(0, bs.map(function (b) { return b.x + b.w; })), y1 = Math.max.apply(0, bs.map(function (b) { return b.y + b.h; }));
@@ -158,7 +159,7 @@
     panel.style.setProperty('--wl-dauer', DAUER + 'ms');
 
     li.forEach(function (l, i) { l.firstChild.addEventListener('click', function () { halt(); zeige(i); }); });
-    bPause.addEventListener('click', function () { if (laeuft) { halt(); return; } laeuft = true; if (ganz || akt === S.length - 1) zeige(ganz ? 0 : akt); zustand(); start(); });
+    bPause.addEventListener('click', function () { if (laeuft) { halt(); return; } laeuft = true; rest = 0; if (ganz || akt === S.length - 1) zeige(ganz ? 0 : akt); zustand(); start(); });
     bGanz.addEventListener('click', function () { if (ganz) { zeige(Math.max(0, akt)); return; } stopp(); ueberblick(); });
     alle.forEach(function (g) {
       g.addEventListener('click', halt);

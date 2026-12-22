@@ -690,6 +690,7 @@ html[data-lang="de"] .hell-top .nav:not(.is-solid) .lang [data-l="de"], html[dat
 .phl-copy { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: end; padding: clamp(22px, 2.4vw, 34px) var(--pad) 0; }
 .phl-copy .lead { color: var(--t); font-weight: 450; }
 .phl-prod { position: relative; height: clamp(420px, 44vw, 720px); margin-top: 20px; }
+.phl:has(.schwebe) { padding-bottom: clamp(30px, 7vw, 160px); }
 @media (max-width: 760px) { .phl-copy { grid-template-columns: 1fr; } .phl-prod { height: 440px; } }
 
 /* Abschnitt mit Medium + Text (Unterseiten) */
@@ -1624,7 +1625,7 @@ html[data-lang="de"] [data-en-only] { display: none; }
 .x2-sz-pc img { width: 100%; }
 .x2-sz-m { position: absolute; bottom: 0; left: -5%; width: 21%; border-radius: clamp(12px, 1.7vw, 26px); overflow: hidden; background: #0B0C0D; box-shadow: 0 0 0 clamp(3px, .4vw, 6px) #0B0C0D, 0 0 0 clamp(4px, .48vw, 7px) rgba(242, 244, 243, .26), 0 40px 70px -20px rgba(0, 0, 0, .75); }
 .x2-k2 .x2-sz-m { left: auto; right: -5%; }
-@media (min-width: 1000px) { .x2-k3 .x2-sz-m { left: -13%; } .x2-kap:not(.x2-k2) .x2-weg li:not(:last-child) { flex: 1 1 auto; } }
+@media (min-width: 1000px) { .x2-k3 .x2-sz-m { left: -10%; } .x2-kap:not(.x2-k2) .x2-weg li:not(:last-child) { flex: 1 1 auto; } }
 .x2-sz-m img { width: 100%; }
 @media (min-width: 1000px) {
   .x2-kap { grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr); gap: clamp(60px, 8vw, 140px); align-items: center; min-height: min(860px, calc(var(--vu, 1vh) * 96)); }
@@ -2047,7 +2048,7 @@ html[data-lang="de"] [data-en-only] { display: none; }
   .x3-wand-b { overflow: hidden; border-radius: 12px; } 
 }
 @media (max-width: 359px) { .x3-stat .x3-art { padding-inline: 10px; } .x3-code { font-size: 10px; } .x3-diff { margin: 0 -10px; } .x3-diff span { padding-inline: 10px; } }
-@media (max-width: 860px) { .x3-kontakt .k-grid { grid-template-columns: 1fr; } .x3-kontakt .k-direkt > div:first-child { border-top: 1px solid var(--rule); padding-top: 18px; } .x3-karte-b { min-height: 260px; } }
+@media (max-width: 860px) { .x3-kontakt .k-grid { grid-template-columns: 1fr; } .x3-kontakt .k-direkt > div:first-child { border-top: 1px solid var(--rule); padding-top: 18px; } .x3-karte-b { min-height: max(260px, 44vw); } }
 
 /* ── Bewegung: Startzustände nur mit laufendem js/ausbau-3.js ── */
 @media (prefers-reduced-motion: no-preference) {
@@ -2068,3 +2069,9 @@ html[data-lang="de"] [data-en-only] { display: none; }
   .x3-wand.x3-lauf li::after { animation: x3-an 3.6s linear infinite; animation-delay: calc(var(--k) * .8s); }
 }
 @keyframes x3-an { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: .9; } 48% { transform: translateX(var(--w, 400px)); opacity: .9; } 52%, 100% { transform: translateX(var(--w, 400px)); opacity: 0; } }
+
+/* Druck: alle Auftritte im fertigen Zustand */
+@media print {
+  .js .x2-kommt, .js .x1-t, .js .x1-bauen .x1-w, .x3-js:is(.x3-f-agent, .x3-f-mcp, .x3-wand, .x3-art) li, .x3-js.a-code .x3-code span, .x3-js :is(.x3-gut, .x3-treffer, .x3-nw), .x3-js .x3-nz g { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .wl-an { display: block; } .wl-seite, .wl-karte { display: none; } .wl-an .wf-quer g.wn { opacity: 1; }
+}

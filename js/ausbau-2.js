@@ -60,6 +60,7 @@
         var t = m && m.length === an.length ? m[i] : (x.getAttribute('data-kat') === 'wallet' ? 'k' : 'l');
         x.classList.remove('x2-g', 'x2-h', 'x2-l', 'x2-k', 'x2-m'); x.classList.add('x2-' + t);
         if (i === 0 && an.length % 2) x.classList.add('x2-m');
+        var tn = $('.x2-tel-neu', x); if (tn && t !== 'l') tn.remove();
         var q = $('source', x); if (q) q.media = t === 'h' ? 'all' : '(max-width: 760px)';
       });
       return an;

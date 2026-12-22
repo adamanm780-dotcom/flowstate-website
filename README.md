@@ -16,6 +16,13 @@
 - `js/main.js`: Formular meldet ehrlich, wenn keine Bestätigung kommt; Thema per `?thema=`; Menüs per Tastatur; Schaubilder und Diagramme auf Englisch
 - `.htaccess`: Adressen mit Schrägstrich am Ende leiten weiter. Nach dem Livegang `/projekte` und `/projekte/` auf IONOS prüfen
 
+**22.12.2026, neue Gestaltung (Asset-Version `v=20261222e`), ebenfalls nur hier im Repo.** Vor dem nächsten Build alle Dateien aus dem Repo in den Build-Ordner übernehmen.
+- Workflows als Vorführung in fünf Schritten: `js/workflows.js` (Startseite, AI-Lösungen), CSS-Block „Workflows als Vorführung“
+- Startseite: `js/ausbau-1.js`, `assets/x1/`, CSS-Block „Ausbau 1“
+- Websites, Projekte, E-Commerce, Wallet: `js/ausbau-2.js`, `assets/web/*-pc-640-g2.webp`, CSS-Block „Ausbau 2“
+- AI-Lösungen, Individualsoftware, Arbeitsweise, Sicherheit, Kontakt: `js/ausbau-3.js`, CSS-Block „Ausbau 3“
+- Keine Preise mehr auf der Seite
+
 ---
 
 # Flow State Website
