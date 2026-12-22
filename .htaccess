@@ -20,11 +20,15 @@ AddType font/woff2 .woff2
   RewriteRule ^partner(\.html)?$ /projekte [R=301,L]
   RewriteRule ^entwurf(/.*)?$ / [R=301,L]
 
-  # Saubere Adressen wie in Sitemap und Canonical: /projekte -> projekte.html
+  # Schraegstrich am Ende weg, sonst laden relative CSS/JS-Pfade nicht
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Saubere Adressen wie in Sitemap und Canonical: /projekte -> projekte.html (nur eine Ebene, sonst Endlosschleife)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.+?)/?$ $1.html [L]
+  RewriteRule ^([a-z0-9-]+)$ $1.html [L]
 </IfModule>
 
 # Cache-Steuerung: HTML immer frisch; CSS/JS ueber ?v=, Bilder und Filme ueber versionierte Dateinamen (-g1, -g2)
@@ -32,7 +36,7 @@ AddType font/woff2 .woff2
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
-  <FilesMatch "\.(css|js|mp4|webp|svg|jpg|png|ico|woff2)$">
+  <FilesMatch "\.(css|js|json|mp4|webp|svg|jpg|png|ico|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>

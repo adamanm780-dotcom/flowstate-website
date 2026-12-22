@@ -18,10 +18,12 @@
   try { LANG = localStorage.getItem('fs_lang') === 'en' ? 'en' : 'de'; } catch (e) {}
   var T = {
     de: { menuOpen: 'Menü öffnen', menuClose: 'Menü schließen', fpause: 'Film anhalten', fplay: 'Film fortsetzen', lpause: 'Laufband anhalten', lplay: 'Laufband fortsetzen', lpauseT: 'Anhalten', lplayT: 'Weiter', ansehen: 'Ansehen',
-      send: 'Wird gesendet …', wait: 'Einen Moment bitte, Ihre Anfrage wird übertragen.', slow: 'Einen Moment noch, das dauert gerade etwas länger.',
+      send: 'Wird gesendet …', wait: 'Einen Moment bitte, Ihre Anfrage wird übertragen.',
+      unklar: 'Wir haben noch keine Bestätigung erhalten. Bitte rufen Sie kurz an, damit nichts verloren geht: <a href="tel:+491781868874">0178 1868874</a>. Oder senden Sie noch einmal.', slow: 'Einen Moment noch, das dauert gerade etwas länger.',
       fail: 'Das hat gerade leider nicht geklappt. Ihre Angaben sind noch da, senden Sie einfach noch einmal. Oder direkt: <a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a> oder <a href="tel:+491781868874">0178 1868874</a>.' },
     en: { menuOpen: 'Open menu', menuClose: 'Close menu', fpause: 'Pause film', fplay: 'Play film', lpause: 'Pause the logo band', lplay: 'Resume the logo band', lpauseT: 'Pause', lplayT: 'Play', ansehen: 'View',
-      send: 'Sending …', wait: 'One moment please, your request is being sent.', slow: 'One moment more, this is taking a little longer.',
+      send: 'Sending …', wait: 'One moment please, your request is being sent.',
+      unklar: 'We have not received a confirmation yet. Please give us a quick call so nothing gets lost: <a href="tel:+491781868874">+49 178 1868874</a>. Or send again.', slow: 'One moment more, this is taking a little longer.',
       fail: 'That did not work just now. Your details are still here, simply send again. Or directly: <a href="mailto:info@flowstatehq.de">info@flowstatehq.de</a> or <a href="tel:+491781868874">+49 178 1868874</a>.' }
   };
   var L = function (k) { return T[LANG][k] || T.de[k] || k; };
@@ -32,6 +34,22 @@
     $$('[data-en-alt]').forEach(function (el) { el.setAttribute('alt', el.getAttribute('data-en-alt')); });
     $$('[data-en-placeholder]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-en-placeholder')); });
     $$('[data-n-en]').forEach(function (el) { el.style.setProperty('--n', el.getAttribute('data-n-en')); });
+    // WhatsApp-Links tragen überall denselben vorbereiteten Text
+    $$('a[href^="https://wa.me/"]').forEach(function (a) { a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent('Hello FlowState, I would like to book a first call.'); });
+    // Workflow-Schaubilder: Knotennamen aus den vorhandenen englischen aria-labels, „Name, Typ: show parameters"
+    $$('.wf-svg [data-k][data-en-aria-label]').forEach(function (g) {
+      var a = g.getAttribute('data-en-aria-label').replace(/: show parameters$/, ''), k = a.lastIndexOf(', '), name = a.slice(0, k).replace('Language model', 'AI model');
+      var typ = $('.wn-typ', g), n = $('.wn-n', g), ts = n ? $$('tspan', n) : [];
+      if (typ) typ.textContent = a.slice(k + 2).toUpperCase();
+      if (!n) return;
+      if (ts.length < 2) { (ts[0] || n).textContent = name; return; }
+      var m = name.length / 2, cut = -1;
+      for (var q = name.indexOf(' '); q > -1; q = name.indexOf(' ', q + 1)) if (cut < 0 || Math.abs(q - m) < Math.abs(cut - m)) cut = q;
+      ts[0].textContent = cut < 0 ? name : name.slice(0, cut); ts[1].textContent = cut < 0 ? '' : name.slice(cut + 1);
+    });
+    $$('.wf-svg .wk-t').forEach(function (t) { t.textContent = t.textContent.trim() === 'ja' ? 'yes' : 'no'; });
+    var TG = { Mo: 'Mon', Di: 'Tue', Mi: 'Wed', Do: 'Thu', Fr: 'Fri', Sa: 'Sat', So: 'Sun' };
+    $$('.an-hm-z[title]').forEach(function (el) { el.title = el.title.replace(/^(\S+) (\d+) Uhr: (\d+) Besuche/, function (m, t, h, n) { return (TG[t] || t) + ' ' + h + ':00: ' + n + ' visits'; }); });
     var te = $('meta[name="fs-title-en"]'); if (te) document.title = te.getAttribute('content');
     var de = $('meta[name="fs-desc-en"]'), md = $('meta[name="description"]'); if (de && md) md.setAttribute('content', de.getAttribute('content'));
   }
@@ -93,11 +111,11 @@
   addEventListener('scroll', onNav, { passive: true }); onNav();
   var burger = $('#burger'), menu = $('#menu');
   if (burger && menu) {
-    var zu = function () { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', L('menuOpen')); menu.classList.remove('open'); document.body.style.overflow = ''; offen = false; };
+    var zu = function () { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', L('menuOpen')); menu.classList.remove('open'); document.body.style.overflow = ''; offen = false; $$('main, .finale').forEach(function (x) { x.inert = false; }); };
     burger.addEventListener('click', function () {
       if (burger.getAttribute('aria-expanded') === 'true') { zu(); return; }
       burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', L('menuClose'));
-      menu.classList.add('open'); document.body.style.overflow = 'hidden'; offen = true; nav.classList.remove('is-weg'); nav.classList.add('is-solid');
+      menu.classList.add('open'); document.body.style.overflow = 'hidden'; offen = true; $$('main, .finale').forEach(function (x) { x.inert = true; }); nav.classList.remove('is-weg'); nav.classList.add('is-solid');
     });
     $$('a', menu).forEach(function (a) { a.addEventListener('click', zu); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { zu(); burger.focus(); } });
@@ -105,6 +123,7 @@
   }
   var megaBtn = $('#megaBtn'), mega = $('#mega'), veil = $('#megaVeil');
   if (megaBtn && mega) {
+    megaBtn.after(mega);   // Panel direkt hinter den Knopf, damit Tab hineinführt
     var megaY = 0;
     var megaZu = function (fokus) { megaBtn.setAttribute('aria-expanded', 'false'); mega.classList.remove('open'); if (veil) veil.classList.remove('open'); offen = false; if (fokus) megaBtn.focus(); };
     var megaAuf = function () { megaY = scrollY; megaBtn.setAttribute('aria-expanded', 'true'); mega.classList.add('open'); if (veil) veil.classList.add('open'); offen = true; nav.classList.add('is-solid'); };
@@ -414,12 +433,14 @@
         var w = ctx.measureText(txt).width, hh = 14 * dpr, x0 = clamp(links ? x : x - w, 8 * dpr, W - w - 8 * dpr), y0 = y;
         var wege = [0, -16, 16, -30, 30];
         for (var q = 0; q < wege.length; q++) { y0 = clamp(y + wege[q] * dpr, hh, H - hh); if (belegt.every(function (bb) { return x0 + w < bb[0] || x0 > bb[2] || y0 + hh / 2 < bb[1] || y0 - hh / 2 > bb[3]; })) break; }
-        belegt.push([x0 - 4 * dpr, y0 - hh / 2, x0 + w + 4 * dpr, y0 + hh / 2]); ctx.fillStyle = farbe || 'rgba(242,244,243,.86)'; ctx.textAlign = 'left'; ctx.fillText(txt, x0, y0);
+        belegt.push([x0 - 4 * dpr, y0 - hh / 2, x0 + w + 4 * dpr, y0 + hh / 2]); ctx.textAlign = 'left';
+        ctx.save(); ctx.strokeStyle = '#000'; ctx.lineWidth = 6 * dpr; ctx.lineJoin = 'round'; ctx.strokeText(txt, x0, y0); ctx.restore();   // hält die Striche von der Schrift fern
+        ctx.fillStyle = farbe || 'rgba(242,244,243,.86)'; ctx.fillText(txt, x0, y0);
       };
       // Kopfzeile mit der echten Zahl
       if (!LUPE) lupeBauen();
       if (LUPE) belegt.push([LUPE.x - LUPE.r - 6 * dpr, LUPE.y - LUPE.r - 26 * dpr, LUPE.x + LUPE.r + 6 * dpr, LUPE.y + LUPE.r + 6 * dpr]);
-      ctx.globalAlpha = e; schild(anzahl + ' STANDORTE, ' + inDE + ' IN DEUTSCHLAND', 22 * dpr, 24 * dpr, true, 'rgba(242,244,243,.72)');
+      ctx.globalAlpha = e; schild(anzahl + (LANG === 'en' ? ' LOCATIONS, ' + inDE + ' IN GERMANY' : ' STANDORTE, ' + inDE + ' IN DEUTSCHLAND'), 22 * dpr, 24 * dpr, true, 'rgba(242,244,243,.72)');
       // Punkte auf dem Globus
       var s = clamp(Rz / dpr / 2000, .9, 1.3) * dpr, rmPos = null;
       for (var o = 0; o < PUNKTE.length; o++) {
@@ -433,7 +454,14 @@
       var m = 30 * dpr;
       NAMEN.forEach(function (n) {
         var v = vek(n[1], n[2]), q = proj(v[0], v[1], v[2], cr, sr, ct, st, R);
-        if (q[2] > .05 && q[0] > m && q[0] < W - m && q[1] > m && q[1] < H - m) { schild(n[0], q[0] + 10 * dpr, q[1], true); return; }
+        if (q[2] > .05 && q[0] > m && q[0] < W - m && q[1] > m && q[1] < H - m) {
+          var lx0 = q[0] + 10 * dpr;
+          if (LUPE) {   // Punkt unter der Lupe: kein Name; Name neben der Lupe: rechts daran vorbei
+            var ldx = q[0] - LUPE.x, ldy = q[1] - LUPE.y; if (ldx * ldx + ldy * ldy < LUPE.r * LUPE.r) return;
+            if (q[1] > LUPE.y - LUPE.r - 26 * dpr && q[1] < LUPE.y + LUPE.r && ldx > 0) lx0 = Math.max(lx0, LUPE.x + LUPE.r + 12 * dpr);
+          }
+          schild(n[0], lx0, q[1], true); return;
+        }
         var dl = (n[2] - M0.lo) * Math.cos(M0.la * RAD), dd = n[1] - M0.la, l = Math.sqrt(dl * dl + dd * dd) || 1, ux = dl / l, uy = -dd / l;
         var kx = ux > 0 ? (W - m - cx) / ux : (m - cx) / ux, ky = uy > 0 ? (H - m - cy) / uy : (m - cy) / uy, kk = Math.min(Math.abs(kx), Math.abs(ky));
         var ex = cx + ux * kk, ey = cy + uy * kk, a1 = n[1] * RAD, a2 = RM.la * RAD, d2 = (n[2] - RM.lo) * RAD;
@@ -441,7 +469,7 @@
         ctx.fillStyle = '#39D064'; ctx.beginPath(); ctx.arc(ex, ey, 3.4 * dpr, 0, TAU); ctx.fill();
         var pf = Math.atan2(uy, ux); ctx.strokeStyle = 'rgba(57,208,100,.9)'; ctx.lineWidth = 1.4 * dpr; ctx.beginPath();
         ctx.moveTo(ex - Math.cos(pf) * 16 * dpr, ey - Math.sin(pf) * 16 * dpr); ctx.lineTo(ex - Math.cos(pf) * 7 * dpr, ey - Math.sin(pf) * 7 * dpr); ctx.stroke();
-        schild(n[0] + ', ' + km.toLocaleString('de-DE') + ' km', ex + (ex > W / 2 ? -12 : 12) * dpr, ey + (ey > H - m * 1.2 ? -14 : 0) * dpr, ex <= W / 2);
+        schild(n[0] + ', ' + km.toLocaleString(LANG === 'en' ? 'en-GB' : 'de-DE') + ' km', ex + (ex > W / 2 ? -12 : 12) * dpr, ey + (ey > H - m * 1.2 ? -14 : 0) * dpr, ex <= W / 2);
       });
       // Lupe Rhein-Main
       var L = LUPE, lA = reduced ? 1 : glatt(.35, 1, (now - start) / 1800);
@@ -471,7 +499,8 @@
         ctx.restore();
         ctx.strokeStyle = 'rgba(242,244,243,.6)'; ctx.lineWidth = 1.2 * dpr; ctx.beginPath(); ctx.arc(L.x, L.y, L.r, 0, TAU); ctx.stroke();
         ctx.font = ((L.klein ? 10 : 12) * dpr) + 'px "Fragment Mono", monospace'; ctx.fillStyle = 'rgba(242,244,243,.86)'; ctx.textAlign = 'center';
-        ctx.fillText('RHEIN-MAIN, ' + inRM + ' STANDORTE', L.x, L.y - L.r - 14 * dpr);
+        var rmT = LANG === 'en' ? 'RHINE-MAIN, ' + inRM + ' LOCATIONS' : 'RHEIN-MAIN, ' + inRM + ' STANDORTE';
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 6 * dpr; ctx.lineJoin = 'round'; ctx.strokeText(rmT, L.x, L.y - L.r - 14 * dpr); ctx.fillText(rmT, L.x, L.y - L.r - 14 * dpr);
         ctx.textAlign = 'left'; ctx.globalAlpha = 1;
       }
     }
@@ -586,9 +615,10 @@
     var zeige = function (g, pin) {
       var d = daten[g.getAttribute('data-k')]; if (!d) return;
       if (aktiv) aktiv.classList.remove('wahl'); aktiv = g; g.classList.add('wahl'); fest = pin ? g : null;
-      pop.setAttribute('aria-label', d.name + ': n8n-Parameter');
-      pop.innerHTML = '<div class="wf-pop-kopf"><span>n8n</span><b>' + esc(d.name) + '</b><button type="button" class="wf-pop-zu" aria-label="' + (document.documentElement.getAttribute('data-lang') === 'en' ? 'Close' : 'Schließen') + '">×</button></div>'
-        + '<pre>' + farbe(JSON.stringify({ type: d.type, typeVersion: d.typeVersion, parameters: d.parameters }, null, 2)) + '</pre>';
+      var nm = LANG === 'en' ? (g.getAttribute('data-en-aria-label') || d.name).replace(/, [^,]*: show parameters$/, '') : d.name;
+      pop.setAttribute('aria-label', nm + (LANG === 'en' ? ': n8n parameters' : ': n8n-Parameter'));
+      pop.innerHTML = '<div class="wf-pop-kopf"><span>n8n</span><b>' + esc(nm) + '</b><button type="button" class="wf-pop-zu" aria-label="' + (document.documentElement.getAttribute('data-lang') === 'en' ? 'Close' : 'Schließen') + '">×</button></div>'
+        + '<pre tabindex="0">' + farbe(JSON.stringify({ type: d.type, typeVersion: d.typeVersion, parameters: d.parameters }, null, 2)) + '</pre>';
       pop.hidden = false; lage(g);
     };
     $$('[data-k]', panel).forEach(function (g) {
@@ -680,29 +710,38 @@
   /* ═════════════ Kontaktformular (Logik aus flowstate-agentur-v2: FormSubmit-AJAX, genau ein Versuch, keepalive) ═════════════ */
   (function () {
     var form = document.getElementById('kontaktformular'); if (!form) return;
+    // Thema vorauswählen, wenn der Link von einer Leistungsseite kommt (kontakt.html?thema=shop)
+    var th = $('#thema'), tm = /[?&]thema=([a-z]+)/.exec(location.search);
+    if (th && tm) { var opt = th.querySelector('option[data-t="' + tm[1] + '"]'); if (opt) opt.selected = true; }
     var startF = form.querySelector('[name="formStart"]'); if (startF) startF.value = String(Date.now());
     var btn = form.querySelector('[type="submit"]'), status = document.getElementById('form-status'), label = btn ? btn.textContent : '';
     var ajaxUrl = form.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/'), busy = false;
     function say(h, isError) { if (!status) return; status.hidden = false; status.classList.toggle('is-error', !!isError); status.innerHTML = h; }
     form.addEventListener('submit', function (e) {
-      var hp = form.querySelector('[name="company"]');
-      if (hp && hp.value) { e.preventDefault(); return; }
-      if (startF) { var el = Date.now() - parseInt(startF.value || '0', 10); if (el < 2500) { e.preventDefault(); return; } }
+      var hp = form.querySelector('[name="fs_extra"]');
+      if (hp && hp.value) { e.preventDefault(); say(L('fail'), true); return; }
+      if (startF) { var el = Date.now() - parseInt(startF.value || '0', 10); if (el < 2500) { e.preventDefault(); say(L('wait')); setTimeout(function () { if (form.requestSubmit) form.requestSubmit(); else btn.click(); }, 2600 - el); return; } }
       if (!window.fetch || !window.FormData) return;
       e.preventDefault();
       if (busy) return; busy = true;
       var data = {};
-      new FormData(form).forEach(function (v, k) { if (k !== 'company' && k !== 'formStart' && k !== '_next') data[k] = v; });
+      new FormData(form).forEach(function (v, k) { if (k !== 'fs_extra' && k !== 'formStart' && k !== '_next') data[k] = v; });
       var bodyTxt = JSON.stringify(data);
       if (btn) { btn.disabled = true; btn.textContent = L('send'); }
       say(L('wait'));
       var done = false;
       var slow = setTimeout(function () { say(L('slow')); }, 6000);
-      var patience = setTimeout(finish, 20000);
+      var patience = setTimeout(unklar, 20000);
       function finish() { if (done) return; done = true; clearTimeout(slow); clearTimeout(patience); window.location.href = 'danke.html'; }
+      // Nach 20 s ohne Antwort nichts behaupten. done bleibt offen: kommt die Bestätigung doch noch, geht es normal weiter.
+      function unklar() {
+        if (done) return; clearTimeout(slow); busy = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; if (document.activeElement === document.body) btn.focus({ preventScroll: true }); }
+        say(L('unklar'), true);
+      }
       function fail() {
         if (done) return; done = true; clearTimeout(slow); clearTimeout(patience); busy = false;
-        if (btn) { btn.disabled = false; btn.textContent = label; }
+        if (btn) { btn.disabled = false; btn.textContent = label; if (document.activeElement === document.body) btn.focus({ preventScroll: true }); }
         say(L('fail'), true);
       }
       fetch(ajaxUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: bodyTxt, keepalive: bodyTxt.length < 60000 })
