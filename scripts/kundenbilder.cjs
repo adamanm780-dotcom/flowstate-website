@@ -60,7 +60,10 @@ async function kunde(browser, k) {
   for (const [art, f] of [['pc', 'pc-1800'], ['m', 'm-780']]) groesst = Math.max(groesst, alt(f) ? await abstand(neu[art], path.join(WEB, alt(f))) : 1);
   console.log(`${k.name}: Unterschied ${(groesst * 100).toFixed(1)} %`);
   if (groesst < SCHWELLE) return false;
-  if (nurPruefen) { console.log(`${k.name}: würde jetzt getauscht`); return false; }
+  if (nurPruefen) {
+    fs.mkdirSync(path.join(WURZEL, 'aufnahmen'), { recursive: true });
+    for (const art of ['pc', 'm']) fs.writeFileSync(path.join(WURZEL, 'aufnahmen', `${k.name}-${art}.png`), neu[art]);
+    console.log(`${k.name}: würde jetzt getauscht`); return false; }
   const tausch = [], weg = [];
   for (const art of ['pc', 'm']) for (const [f, w, h] of FORMATE[art]) {
     const d = await sharp(neu[art]).resize(w, h, { fit: 'cover', position: 'top' }).webp({ quality: 82 }).toBuffer();

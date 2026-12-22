@@ -25,6 +25,13 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.63.0 sharp@0.35.6 && npx playwright install --with-deps --only-shell chromium
       # Außerhalb von main wird nur geprüft, nie getauscht
       - run: node scripts/kundenbilder.cjs ${{ github.ref != 'refs/heads/main' && '--nur-pruefen' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: aufnahmen
+          path: aufnahmen
+          if-no-files-found: ignore
+          retention-days: 5
       - name: Neue Bilder veröffentlichen
         if: github.ref == 'refs/heads/main'
         env:
