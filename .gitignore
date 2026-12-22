@@ -30,6 +30,3 @@ package-lock.json
 
 # Backups
 *.bak
-
-# Testaufnahmen Bildabgleich
-aufnahmen/

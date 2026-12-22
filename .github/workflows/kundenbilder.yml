@@ -23,17 +23,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright@1.63.0 sharp@0.35.6 && npx playwright install --with-deps --only-shell chromium
-      # Außerhalb von main wird nur geprüft, nie getauscht
-      - run: node scripts/kundenbilder.cjs ${{ github.ref != 'refs/heads/main' && '--nur-pruefen' || '' }}
-      - uses: actions/upload-artifact@v4
-        if: github.ref != 'refs/heads/main'
-        with:
-          name: aufnahmen
-          path: aufnahmen
-          if-no-files-found: ignore
-          retention-days: 5
-      - name: Neue Bilder veröffentlichen
-        if: github.ref == 'refs/heads/main'
+      - run: node scripts/kundenbilder.cjs
+      - name: Neue Bilder übernehmen und veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -42,6 +33,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Kundenbilder automatisch aktualisiert"
-          git push origin HEAD:main
+          git push origin "HEAD:$GITHUB_REF_NAME"
           # Pushes dieses Tokens starten den Deploy nicht von selbst
-          gh workflow run "Deploy to IONOS" --ref main
+          if [ "$GITHUB_REF_NAME" = main ]; then gh workflow run "Deploy to IONOS" --ref main; fi
