@@ -13,7 +13,7 @@
   --ink-3: #12181B;
   --on: #F2F4F3;            /* Text auf Dunkel */
   --on-2: #A3ABB0;          /* Zweittext auf Dunkel, 8,4:1 auf --ink */
-  --on-3: #6F787D;          /* nur Großschrift (4,3:1) */
+  --on-3: #7E878C;          /* 5,4:1 auf --ink */
   --grau: #7C7F81;          /* erste Zeile wie Celonis, 5,2:1 auf Schwarz */
   --rule: rgba(242, 244, 243, .14);
   /* helle Welt */
@@ -740,11 +740,12 @@ html[data-lang="de"] .hell-top .nav:not(.is-solid) .lang [data-l="de"], html[dat
 
 /* Vergleich Arbeitsweise */
 .vgl { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--rule); }
-.vgl > * { padding: 16px 12px 18px 0; border-bottom: 1px solid var(--rule); font-size: clamp(16px, 1.3vw, 20px); }
+.vgl-z { display: contents; }
+.vgl-z > * { padding: 16px 12px 18px 0; border-bottom: 1px solid var(--rule); font-size: clamp(16px, 1.3vw, 20px); }
 .vgl .k { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--on-2); }
 .vgl .wir { color: var(--on); }
 .vgl .selbst { color: var(--on-3); }
-@media (max-width: 640px) { .vgl > * { font-size: 15px; } }
+@media (max-width: 640px) { .vgl-z > * { font-size: 15px; } }
 
 /* FAQ */
 .faq details { border-top: 1px solid var(--rule); }

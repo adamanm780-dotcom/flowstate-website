@@ -4,7 +4,12 @@
 
 **19.12.2026: Alle-Geräte-Fixes direkt hier im Repo gemacht** (nicht im Build-Ordner `flowstate-agentur-v7`). Vor dem nächsten Kopieren aus dem Build-Ordner diese Änderungen dorthin übernehmen, sonst werden sie überschrieben: Block „Geräte-Feinschliff“ am Ende von `css/styles.css`, `vh`/`svh` → `calc(var(--vu, 1svh) * N)` und Hover-Regeln in `@media (hover: hover)` in `css/styles.css`, `--vu`-Messung in `js/boot.js`, Safe-Area/Querformat im Banner-CSS von `js/consent.js`. Asset-Version `v=20261219a`.
 
-**22.12.2026: Neue Partner und Standorte direkt hier im Repo** (auch in den Build-Ordner übernehmen): Eis Kunst und IOKI FU in der Partnerwand (`index.html`, `assets/logos/eis-kunst-g2.webp`, `assets/logos/iokifu-g2.webp`), sechs neue Punkte im Globus (Eis Kunst 2×, IOKI FU, MorBERRY Mainz, Bad Homburg, Mannheim) samt Zahlen im `aria-label`, Ortsnamen Mannheim und Bad Homburg in `js/main.js`. Bad Homburg und Mannheim liegen auf der Stadtmitte, bis die Adressen feststehen. Asset-Version `v=20261222a`.
+**22.12.2026: Direkt hier im Repo geändert** (vor dem nächsten Build in den Build-Ordner übernehmen, sonst wird es überschrieben). Asset-Version `v=20261222a`.
+- Partnerwand (`index.html`): Eis Kunst, IOKI FU, Pilavci samt `assets/logos/eis-kunst-g2.webp`, `iokifu-g2.webp`, `pilavci-g2.webp`
+- Globus: sieben neue Punkte (Eis Kunst 2×, IOKI FU, Pilavci, MorBERRY Mainz, Bad Homburg, Mannheim), Zahlen im `aria-label`, Ortsnamen in `js/main.js`. Bad Homburg und Mannheim liegen auf der Stadtmitte, bis die Adressen feststehen.
+- Strukturierte Firmendaten (JSON-LD) im `<head>` von `index.html`
+- Barrierefreiheit: `--on-3` heller, Tabelle in `arbeitsweise.html` mit Zeilen (`.vgl-z`), Bildleisten `.screens` per Tastatur bedienbar
+- Ungenutzter Globus-Modus „standorte“ aus `js/main.js` entfernt
 
 ---
 
