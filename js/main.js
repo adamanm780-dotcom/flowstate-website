@@ -624,8 +624,8 @@
       pop.hidden = false; lage(g);
     };
     $$('[data-k]', panel).forEach(function (g) {
-      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !fest) zeige(g, false); });
-      g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !fest) zu(); });
+      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !fest && !panel.classList.contains('wl-an')) zeige(g, false); });
+      g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !fest && !panel.classList.contains('wl-an')) zu(); });
       g.addEventListener('click', function (e) { e.stopPropagation(); if (fest === g) zu(); else zeige(g, true); });
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeige(g, true); } else if (e.key === 'Escape') zu(); });
     });
@@ -636,6 +636,7 @@
     // Am PC zeigt der AI-Agent seine Parameter einmal von selbst, sobald der Workflow im Bild ist
     if ('IntersectionObserver' in window && matchMedia('(hover: hover) and (min-width: 1200px)').matches) {
       var io = new IntersectionObserver(function (es) {
+        if (panel.classList.contains('wl-an')) { io.disconnect(); return; }
         if (!es[0].isIntersecting || panel.hidden) return;
         var ag = $('.wf-quer .wn-agent[data-k]', panel); if (ag && pop.hidden) zeige(ag, false); io.disconnect();
       }, { threshold: .6 });
